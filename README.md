@@ -63,9 +63,19 @@ The hosted copy has no GPU, so `STT_BACKEND=groq` sends audio to Groq's hosted w
 faster-whisper. `Dockerfile` + `render.yaml` deploy it on Render's free plan (512 MB, Singapore). Each visitor gets
 `SHARED_TURNS_PER_IP` free turns on the server key if one is set, then a bring-your-own-key dialog. A voice switch picks
 a female or male edge-tts voice in each language (Swara/Madhur, Sapna/Gagan, Neerja/Prabhat). If edge-tts fails, the
-browser's own speech voice reads the reply. `.github/workflows/keep-awake.yml` pings `/health` every 10 minutes from
-05:30 to 00:30 IST, so daytime visitors don't hit the free plan's 15-minute sleep while staying inside Render's 750
-free instance-hours a month.
+browser's own speech voice reads the reply. `.github/workflows/keep-awake.yml` is a best-effort backup that pings `/health` on a 10-minute schedule, but GitHub throttles
+scheduled workflows on free repos (measured: it actually ran every 5-9 hours), so do not count on it. The real fix for
+cold starts is the static landing page in `docs/` (GitHub Pages, https://mathuryashash.github.io/indic-voice-agent/),
+which loads instantly and wakes the Render server while the visitor reads it. Render free allows 750 instance-hours per
+workspace a month, so a 24/7 pinger on one service uses about 744 h.
+
+## Usage counters and sharing
+
+The web app counts, per day and in memory only: sessions, turns, language, tool used, voice or text, shared or own key,
+thumbs up/down and the `?src=` tag of the share link. It never stores question text or IP addresses, and logs one
+`TURN {...}` line per turn. `GET /stats?token=...` (or an `x-stats-token` header) returns the counters, and answers 404
+unless the `STATS_TOKEN` env var is set. Counters reset when the free instance restarts. Share messages and the QR code
+are in [docs/LAUNCH_KIT.md](docs/LAUNCH_KIT.md).
 
 ## Telegram bot (beta)
 

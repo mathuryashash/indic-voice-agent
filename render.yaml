@@ -18,3 +18,6 @@ services:
       # visitor bring their own key. Set it later in Render > Environment.
       - key: GROQ_API_KEY
         sync: false
+      # Optional: set a long random value to enable GET /stats?token=... (404 when unset).
+      - key: STATS_TOKEN
+        sync: false

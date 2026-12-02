@@ -1,4 +1,6 @@
 name: keep-render-awake
+# BEST EFFORT ONLY: GitHub throttles scheduled workflows on free repos; measured runs were 5-9 hours apart, not 10 minutes.
+# The landing page in docs/ (GitHub Pages) is the real cold-start fix: it wakes this service while the visitor reads it.
 # Render's free plan sleeps a service after 15 min with no traffic (about 1 min cold start).
 # Ping /health every 10 minutes during Indian daytime so recruiters don't hit a cold start.
 # Free plan = 750 instance-hours per WORKSPACE per month (shared by all free services; 24/7 for one service is 744 h).
