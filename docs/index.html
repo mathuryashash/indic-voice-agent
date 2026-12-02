@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vidya Saathi: a Hindi, Kannada and English voice study assistant for VTU students</title>
+<meta name="description" content="Free student project. Ask about VTU exam dates, syllabus, credits and SGPA by voice in Hindi, Kannada or English.">
+<meta name="theme-color" content="#0e5c56">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230e5c56'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#f6f1e7;--surface:#fffdf8;--line:#e3d9c6;--ink:#1f1a14;--ink2:#4a4036;--muted:#5f5346;--teal:#0e5c56;--teal2:#0a4743;--tint:#e3efec;--gold:#fbefd2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Nirmala UI",sans-serif}
+a{color:var(--teal2)}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.15;margin:12px 0 8px}
+h2{font-size:1.25rem;margin:36px 0 10px}
+.lead{font-size:1.1rem;color:var(--ink2);margin:0 0 18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0}
+.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:12px;min-height:48px}
+.btn:hover,.btn:focus-visible{background:var(--teal2)}
+:focus-visible{outline:3px solid #f2b84b;outline-offset:2px}
+#wake{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:var(--gold);font-size:.92rem}
+#wake[data-s=ready]{background:var(--tint)}
+#wake i{flex:none;width:10px;height:10px;border-radius:50%;background:#c98a00;display:inline-block}
+#wake[data-s=ready] i{background:#2f7a4a}
+@media (prefers-reduced-motion:no-preference){#wake[data-s=waking] i{animation:p 1s infinite alternate}@keyframes p{to{opacity:.25}}}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.shots figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.shots img{display:block;width:100%;height:auto}
+.shots figcaption{padding:8px 10px;font-size:.88rem;color:var(--muted)}
+table{border-collapse:collapse;width:100%;background:var(--surface);border:1px solid var(--line);font-size:.95rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{width:60%;font-weight:600}
+.small{font-size:.88rem;color:var(--muted)}
+audio{width:100%;margin-top:8px}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Vidya Saathi</h1>
+  <p class="lead">A free voice assistant for VTU students. Ask in Hindi, Kannada or English about exam dates, syllabus, credits, SGPA and study reminders.</p>
+  <div class="cta">
+    <a class="btn" id="live" href="https://vidya-saathi-94bp.onrender.com/">Try it live</a>
+    <span id="wake" data-s="waking" role="status" aria-live="polite"><i aria-hidden="true"></i><span id="wake-t">Waking the free server, about 20-40 s. You can click Try it live now; the app will just open a little slower.</span></span>
+  </div>
+  <p class="small">Student project by <a href="https://github.com/mathuryashash">Yashash Mathur</a>, not an official VTU product. Free to use. Source: <a href="https://github.com/mathuryashash/indic-voice-agent">github.com/mathuryashash/indic-voice-agent</a>.</p>
+</header>
+
+<main>
+<h2>What it looks like</h2>
+<ul class="shots">
+  <li><figure><img src="screenshots/e2e_hi.png" width="1280" height="860" loading="lazy" alt="Screenshot: a Hindi question about the Computer Networks exam date, the exam-schedule tool call, and a Hindi answer"><figcaption>Hindi: exam date lookup. The tool call and per-stage timings are shown in the app.</figcaption></figure></li>
+  <li><figure><img src="screenshots/e2e_kn.png" width="1280" height="860" loading="lazy" alt="Screenshot: a Kannada request to set a study reminder and the reminder tool call"><figcaption>Kannada: set a study reminder.</figcaption></figure></li>
+  <li><figure><img src="screenshots/e2e_en.png" width="1280" height="860" loading="lazy" alt="Screenshot: an English question about TCP congestion control answered from the syllabus search tool"><figcaption>English: syllabus search.</figcaption></figure></li>
+</ul>
+<p class="small">Screenshots come from the project's automated browser test on a local build with sample data and an earlier theme. The live app looks different but works the same way.</p>
+<p><label for="kn-audio">Sample spoken reply in Kannada:</label><audio id="kn-audio" controls preload="none" src="demo_reply_kn.mp3">Your browser does not support audio.</audio></p>
+
+<h2>Measured results</h2>
+<table>
+<caption class="small" style="text-align:left;caption-side:bottom;padding-top:6px">42 scripted utterances (14 Hindi, 14 Kannada, 14 English) run through speech recognition, the LLM with tools, and text to speech. Local GPU run, October 2026. Full method: <a href="https://github.com/mathuryashash/indic-voice-agent/blob/main/VERIFY.md">VERIFY.md</a>.</caption>
+<tbody>
+<tr><th scope="row">Right tool picked (exam dates, syllabus, reminders, SGPA)</th><td>92.9%</td></tr>
+<tr><th scope="row">Time to first audio, median</th><td>8.5 s (p95 12.3 s)</td></tr>
+<tr><th scope="row">Whisper large-v3 word error rate, English / Hindi</th><td>2.6% / 24.0%</td></tr>
+<tr><th scope="row">Whisper large-v3 word error rate, Kannada</th><td>83.3% (69.3% when the language is chosen in the UI)</td></tr>
+<tr><th scope="row">Language detection, Kannada (auto-detect)</th><td>64.3%</td></tr>
+<tr><th scope="row">LLM provider failover</th><td>30 s circuit breaker, covered by tests</td></tr>
+</tbody></table>
+<p class="small">Kannada speech recognition is the weak spot, and the numbers above say so. The hosted demo uses Groq for speech recognition and takes about 4-5 s to first audio per voice turn.</p>
+
+<h2>Your data</h2>
+<p>Questions and answers are not stored. Voice and text are sent to the speech and language providers (Groq, NVIDIA) only to produce the answer. The server keeps anonymous counts only: visits and turns per day, language, which tool was used, thumbs up or down, and the tag of the share link. Reminders live in temporary storage and disappear when the free server restarts.</p>
+
+<footer class="small">The demo runs on a free server that sleeps when idle. That is why the first visit needs a short wait; this page wakes it for you.</footer>
+</main>
+</div>
+<script>
+(function () {
+  var APP = "https://vidya-saathi-94bp.onrender.com";
+  var src = (new URLSearchParams(location.search).get("src") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 24);
+  document.getElementById("live").href = APP + "/" + (src ? "?src=" + src : "");
+  var box = document.getElementById("wake"), txt = document.getElementById("wake-t");
+  var t0 = Date.now(), done = false;
+  function ready() { if (done) return; done = true; box.dataset.s = "ready"; txt.textContent = "Ready. The server is awake."; }
+  function slow() { if (!done) txt.textContent = "Still waking up (free servers can take up to a minute). You can click Try it live; it opens as soon as the server is ready."; }
+  // The first request wakes the server even if the browser blocks reading the reply.
+  try { fetch(APP + "/health", { mode: "no-cors", cache: "no-store" }).catch(function () {}); } catch (e) {}
+  function poll() {
+    if (done) return;
+    var c = new AbortController(), to = setTimeout(function () { c.abort(); }, 8000);
+    fetch(APP + "/health", { cache: "no-store", signal: c.signal })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (j) { clearTimeout(to); if (j && j.ok) ready(); else setTimeout(poll, 2500); })
+      .catch(function () { clearTimeout(to); if (Date.now() - t0 > 45000) slow(); if (Date.now() - t0 < 180000) setTimeout(poll, 2500); });
+  }
+  poll();
+})();
+</script>
+</body>
+</html>
